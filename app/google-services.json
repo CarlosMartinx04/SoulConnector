@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "798568744514",
+    "project_id": "soulconnector",
+    "storage_bucket": "soulconnector.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:798568744514:android:adc1888bf6f5086d690fdb",
+        "android_client_info": {
+          "package_name": "com.explicyt.soulconnector"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAh5_hfizTWEuwiFGEHmENDxteIihVYtc4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
