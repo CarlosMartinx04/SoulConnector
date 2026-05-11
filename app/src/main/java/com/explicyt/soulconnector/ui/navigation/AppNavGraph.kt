@@ -30,7 +30,6 @@ fun AppNavGraph() {
         composable<Landing> {
             LandingScreen(
                 onNavigateToLogin = { navController.navigate(Login) },
-                onNavigateToRegister = { navController.navigate(Register) },
             )
         }
         composable<Login> {

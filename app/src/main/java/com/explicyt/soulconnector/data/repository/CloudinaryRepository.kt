@@ -58,7 +58,6 @@ class CloudinaryRepository {
                         )
                     }
 
-
                 }).dispatch()
         }
     }

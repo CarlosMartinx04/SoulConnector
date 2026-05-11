@@ -1,28 +1,41 @@
 package com.explicyt.soulconnector.ui.screens.home.messages
 
-import androidx.compose.runtime.MutableState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
+import com.explicyt.soulconnector.data.model.Conversation
+import com.explicyt.soulconnector.data.model.Message
 import com.explicyt.soulconnector.data.repository.ChatRepository
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.regex.Matcher
 
 
-class MessagesViewModel: ViewModel() {
+data class ConversationsUiState(
+    val conversations: List<Conversation> = emptyList(),
+    val isLoading: Boolean = true,
+    val errorMessage: String? = null,
+)
+
+data class ChatUiState(
+    val messages: List<Message> = emptyList(),
+    val otherName: String = "",
+    val otherPhotoUrl: String? = null,
+    val isLoading: Boolean = false,
+    val isSending: Boolean = false,
+    val errorMessage: String? = null,
+)
+
+class MessagesViewModel : ViewModel() {
 
     private val chatRepository = ChatRepository()
-    val currentUid = FirebaseAuth.getInstance().currentUser?.uid ?:""
+    val currentUid = FirebaseAuth.getInstance().currentUser?.uid ?: ""
 
-    private val _conversationsSate = MutableStateFlow(ConversationsUiState())
-    val conversationsState: StateFlow<ConversationsUiState> = _conversationsSate.asStateFlow()
+    private val _conversationsState = MutableStateFlow(ConversationsUiState())
+    val conversationsState: StateFlow<ConversationsUiState> = _conversationsState.asStateFlow()
 
     private val _chatState = MutableStateFlow(ChatUiState())
     val chatState: StateFlow<ChatUiState> = _chatState.asStateFlow()
@@ -30,6 +43,26 @@ class MessagesViewModel: ViewModel() {
     private val _inputText = MutableStateFlow("")
     val inputText: StateFlow<String> = _inputText.asStateFlow()
 
+    init {
+        loadConversations()
+    }
+
+    private fun loadConversations() {
+        viewModelScope.launch {
+            _conversationsState.update { it.copy(isLoading = true) }
+            chatRepository.getConversations()
+                .catch { e ->
+                    _conversationsState.update {
+                        it.copy(isLoading = false, errorMessage = e.message)
+                    }
+                }
+                .collect { conversations ->
+                    _conversationsState.update {
+                        it.copy(conversations = conversations, isLoading = false)
+                    }
+                }
+        }
+    }
 
     fun openChat(matchId: String, otherUid: String) {
         viewModelScope.launch {
@@ -48,26 +81,25 @@ class MessagesViewModel: ViewModel() {
                         it.copy(isLoading = false, errorMessage = e.message)
                     }
                 }
-                .collect(){ messages ->
+                .collect { messages ->
                     _chatState.update {
-                        it.copy(isLoading = false, messages = messages)
+                        it.copy(messages = messages, isLoading = false)
                     }
                 }
-
         }
     }
 
 
     fun sendMessage(matchId: String, otherUid: String) {
-        val text=_inputText.value.trim()
+        val text = _inputText.value.trim()
         if (text.isBlank()) return
 
         viewModelScope.launch {
             _chatState.update { it.copy(isSending = true) }
             _inputText.value = ""
             try {
-                chatRepository.sendMessages(matchId, text, otherUid)
-            } catch (e: Exception){
+                chatRepository.sendMessage(matchId, text, otherUid)
+            } catch (e: Exception) {
                 _chatState.update { it.copy(errorMessage = "Error al enviar mensaje.") }
             } finally {
                 _chatState.update { it.copy(isSending = false) }
@@ -75,11 +107,11 @@ class MessagesViewModel: ViewModel() {
         }
     }
 
-    fun onInputChange(text: String){
+    fun onInputChange(text: String) {
         _inputText.value = text
     }
 
-    fun clearChat(){
+    fun clearChat() {
         _chatState.value = ChatUiState()
     }
 

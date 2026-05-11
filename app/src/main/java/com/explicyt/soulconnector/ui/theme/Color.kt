@@ -24,4 +24,8 @@ val CyanSoft = Color(0xFF00BCD4)
 val White = Color(0xFFFFFFFF)
 val WhiteSoft = Color(0xFFAAAAAA)
 val WhiteDim = Color(0xFF555555)
-val DeepOcean = Color(0xFF1A2A2A)
+val BgTheirMsg = Color(0xFF2A2A2A)
+val BgMyMsg = Aqua
+val DeepOcean = Color(0xFF151313)
+
+val BhCard = Color(0xE0000000)

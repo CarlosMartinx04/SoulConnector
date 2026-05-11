@@ -53,7 +53,7 @@ fun PreferencesStep(
     ) {
 
         Text(
-            text = "Cuentanos sobre ti",
+            text = "Cuéntanos sobre ti",
             color = Color.White,
             fontFamily = nunitoFamily,
             fontWeight = FontWeight.Bold,
@@ -114,7 +114,7 @@ fun PreferencesStep(
                 lineHeight = 34.sp,
                 text = buildAnnotatedString {
                     pushStyle(style = SpanStyle(color = Color.White.copy(alpha = 0.7f)))
-                    append("¿Que estas ")
+                    append("¿Qué estás ")
                     withStyle(SpanStyle(color = Aqua.copy(alpha = 0.7f))) {
                         append("buscando")
                     }

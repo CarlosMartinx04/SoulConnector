@@ -96,7 +96,7 @@ fun BirthDayStep(
             fontWeight = FontWeight.Bold,
             fontSize = 28.sp,
             lineHeight = 34.sp,
-            text = "¿Cuando naciste?"
+            text = "¿Cuándo naciste?"
         )
 
 
@@ -111,7 +111,7 @@ fun BirthDayStep(
                 withStyle(SpanStyle(color = Aqua.copy(alpha = 0.7f))) {
                     append("nunca")
                 }
-                append(" tu edad exacta")
+                append(" tu fecha exacta")
             }
         )
 

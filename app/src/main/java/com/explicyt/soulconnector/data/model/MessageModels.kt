@@ -4,7 +4,7 @@ data class Message(
     val id: String = "",
     val senderId: String = "",
     val text: String = "",
-    val timestamp: Long = 0,
+    val timestamp: Long = 0L,
     val isRead: Boolean = false,
 )
 
@@ -14,6 +14,6 @@ data class Conversation(
     val otherName: String = "",
     val otherPhotoUrl: String? = null,
     val lastMessage: String = "",
-    val lastMessageTime: Long = 0,
+    val lastMessageTime: Long = 0L,
     val unreadCount: Int = 0,
 )

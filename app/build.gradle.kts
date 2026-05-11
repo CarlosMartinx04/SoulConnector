@@ -68,7 +68,6 @@ dependencies {
     implementation(libs.googleid)
 
 
-
     // Cloudinary
     implementation(libs.cloudinary.android)
 

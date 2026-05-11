@@ -149,7 +149,7 @@ fun LoginHeader(
 
 
             Text(
-                text = "¿Por donde lo dejamos?",
+                text = "¿Por dónde lo dejamos?",
                 modifier = Modifier
                     .padding(top = 10.dp)
                     .fillMaxWidth(),
@@ -183,8 +183,8 @@ private fun LoginForm(
 
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             BaseTextField(
-                label = "Como te llamas",
-                placeholder = "tuNombre",
+                label = "Email",
+                placeholder = "tu@email.com",
                 value = email,
                 onValueChange = onEmailChanged
             )
@@ -228,7 +228,7 @@ private fun LoginButtons(
             )
         } else {
             AppButton(
-                label = "INICIAR SESION",
+                label = "INICIAR SESIÓN",
                 contentColor = Color.Black,
                 onClick = onLoginClick,
                 containerColor = Color.Cyan

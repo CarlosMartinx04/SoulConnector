@@ -1,10 +1,9 @@
 package com.explicyt.soulconnector.data.repository
 
-import androidx.compose.ui.unit.Constraints
+import android.util.Log
+import androidx.compose.animation.core.snap
 import com.explicyt.soulconnector.data.model.Conversation
 import com.explicyt.soulconnector.data.model.Message
-import com.explicyt.soulconnector.ui.navigation.Messages
-import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldValue.increment
 import com.google.firebase.firestore.FirebaseFirestore
@@ -25,25 +24,39 @@ class ChatRepository {
         val listener = firestore
             .collection("conversations")
             .whereArrayContains("participants", currentUid)
-            .orderBy("lastMessageItem", Query.Direction.DESCENDING)
+            .orderBy("lastMessageTime", Query.Direction.DESCENDING)
             .addSnapshotListener { snapshot, error ->
 
-                if (error != null || snapshot == null) return@addSnapshotListener
-                val conversations = snapshot.documents.mapNotNull { doc ->
+                if (error != null) {
+                    Log.e("ChatRepositry", "Error de conversacion: ${error.message}")
+                    trySend(emptyList())
+                    return@addSnapshotListener
+                }
 
+                if (snapshot == null) {
+                    trySend(emptyList())
+                    return@addSnapshotListener
+                }
+
+                Log.e("ChatRepositry", "Coonversaciones: ${snapshot.documents.size}")
+
+
+                val conversations = snapshot.documents.mapNotNull { doc ->
                     val participants =
                         (doc.get("participants") as? List<*>)?.filterIsInstance<String>()
                             ?: return@mapNotNull null
                     val otherUid = participants.firstOrNull { it != currentUid }
                         ?: return@mapNotNull null
+
                     Conversation(
                         matchId = doc.id,
                         otherUid = otherUid,
                         otherName = doc.getString("otherName_$currentUid") ?: "",
-                        otherPhotoUrl = doc.getString("otherPhoto_$currentUid"),
+                        otherPhotoUrl = doc.getString("otherPhoto_$currentUid")
+                            ?.takeIf { it.isNotBlank() },
                         lastMessage = doc.getString("lastMessage") ?: "",
-                        lastMessageTime = doc.getLong("lastMessageTime") ?: 0,
-                        unreadCount = (doc.getLong("unread_$currentUid") ?: 0).toInt()
+                        lastMessageTime = doc.getLong("lastMessageTime") ?: 0L,
+                        unreadCount = (doc.getLong("unread_$currentUid") ?: 0L).toInt()
                     )
                 }
                 trySend(conversations)
@@ -54,18 +67,28 @@ class ChatRepository {
 
     fun getMessages(matchId: String): Flow<List<Message>> = callbackFlow {
         val listener = firestore
-            .collection("conversation")
+            .collection("conversations")
             .document(matchId)
             .collection("messages")
             .orderBy("timestamp", Query.Direction.ASCENDING)
             .addSnapshotListener { snapshot, error ->
-                if (error != null || snapshot == null) return@addSnapshotListener
+                if (error != null) {
+                    Log.e("ChatRepositry", "Error de mensaje: ${error.message}")
+                    trySend(emptyList())
+                    return@addSnapshotListener
+                }
+
+                if (snapshot == null) {
+                    trySend(emptyList())
+                    return@addSnapshotListener
+                }
+
                 val messages = snapshot.documents.map { doc ->
                     Message(
                         id = doc.id,
-                        senderId = doc.getString("senderId") ?: "null",
+                        senderId = doc.getString("senderId") ?: "",
                         text = doc.getString("text") ?: "",
-                        timestamp = doc.getLong("timestamp") ?: 0,
+                        timestamp = doc.getLong("timestamp") ?: 0L,
                         isRead = doc.getBoolean("isRead") ?: false,
                     )
                 }
@@ -74,11 +97,11 @@ class ChatRepository {
         awaitClose { listener.remove() }
     }
 
-    suspend fun sendMessages(matchId: String, text: String, otherUid: String){
+    suspend fun sendMessage(matchId: String, text: String, otherUid: String) {
         val timestamp = System.currentTimeMillis()
 
         val message = mapOf(
-            "sendrId" to currentUid,
+            "senderId" to currentUid,
             "text" to text,
             "timestamp" to timestamp,
             "isRead" to false,
@@ -93,28 +116,32 @@ class ChatRepository {
         val conversationUpdate = mapOf(
             "lastMessage" to text,
             "lastMessageTime" to timestamp,
-            "participants" to listOf(currentUid, otherUid),
             "unread_$otherUid" to increment(1)
         )
 
-        firestore.collection("conversation")
+        firestore.collection("conversations")
             .document(matchId)
             .set(conversationUpdate, SetOptions.merge())
             .await()
     }
 
-    suspend fun markAsRead(matchId: String){
+    suspend fun markAsRead(matchId: String) {
         firestore.collection("conversations")
             .document(matchId)
             .set(mapOf("unread_$currentUid" to 0), SetOptions.merge())
             .await()
     }
 
-    suspend fun getOtherUserInfo(otherUid: String): Pair<String, String>{
-        val doc = firestore.collection("users").document(otherUid).get().await()
-        return Pair(
-            doc.getString("name")?: "",
-            doc.getString("profilePhotoUrl")?:"",
-        )
+    suspend fun getOtherUserInfo(otherUid: String): Pair<String, String?> {
+        return try {
+            val doc = firestore.collection("users").document(otherUid).get().await()
+             Pair(
+                doc.getString("name") ?: "",
+                doc.getString("profilePhotoUrl")?.takeIf { it.isNotBlank() },
+            )
+        } catch (e: Exception){
+            Pair("", null)
+        }
+
     }
 }

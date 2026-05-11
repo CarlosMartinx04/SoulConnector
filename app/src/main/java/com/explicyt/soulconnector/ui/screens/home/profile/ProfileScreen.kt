@@ -62,6 +62,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.explicyt.soulconnector.R
 import com.explicyt.soulconnector.ui.theme.Aqua
+import com.explicyt.soulconnector.ui.theme.BhCard
+import com.explicyt.soulconnector.ui.theme.TransparentBlack
 import com.explicyt.soulconnector.ui.theme.nunitoFamily
 
 private val BgMain = Color(0xFF0D0D0D)
@@ -148,7 +150,7 @@ fun ProfileScreen(
                         BooTextField(
                             value = uiState.bio,
                             onValueChange = viewModel::onBioChange,
-                            placeholder = "Cuentannos sobre ti...",
+                            placeholder = "Cuéntanos sobre ti...",
                             singleLine = false,
                             maxLines = 4
                         )
@@ -179,7 +181,7 @@ fun ProfileScreen(
                                 modifier = Modifier.weight(1f),
                                 value = uiState.country,
                                 onValueChange = viewModel::onCountryChange,
-                                placeholder = "Pais",
+                                placeholder = "País",
                                 singleLine = true,
                                 maxLines = 1
                             )
@@ -270,39 +272,12 @@ private fun ProfileHero(
             .fillMaxSize()
             .height(420.dp)
     ) {
-        if (profilePhotoUrl != null) {
-            AsyncImage(
-                model = profilePhotoUrl,
-                contentDescription = "Foto de perfil",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-        } else {
-
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(listOf(DeepOcean, BgMain))
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text("Foto", fontSize = 56.sp)
-                    Text(
-                        "Añadir foto de perfil",
-                        color = WhiteSoft,
-                        fontFamily = nunitoFamily,
-                        fontSize = 14.sp
-                    )
-                }
-            }
-        }
-
-
+        AsyncImage(
+            model = profilePhotoUrl,
+            contentDescription = "Foto de perfil",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
 
         Box(
             modifier = Modifier
@@ -343,7 +318,7 @@ private fun ProfileHero(
         Box(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = 16.dp, bottom = 80.dp)
+                .padding(start = 16.dp, bottom = 90.dp)
                 .clip(CircleShape)
                 .background(CyanMain)
                 .clickable { onChangePhoto() }
@@ -484,9 +459,10 @@ fun PhotosGrid(
                     } else {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Icon(
+                                modifier = Modifier.size(32.dp),
                                 painter = painterResource(R.drawable.small_plus),
                                 tint = CyanMain,
-                                contentDescription = "add"
+                                contentDescription = "add",
                             )
                             Text(
                                 text = "Añadir",

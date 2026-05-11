@@ -31,12 +31,12 @@ import com.explicyt.soulconnector.R
 import com.explicyt.soulconnector.ui.components.buttons.AppIconButton
 import com.explicyt.soulconnector.ui.theme.Aqua
 import com.explicyt.soulconnector.ui.theme.TransparentBlack
+import com.explicyt.soulconnector.ui.theme.White
 import com.explicyt.soulconnector.ui.theme.nunitoFamily
 
 @Composable
 fun LandingScreen(
     onNavigateToLogin: () -> Unit,
-    onNavigateToRegister: () -> Unit,
 ) {
 
     Scaffold{ paddingValues ->
@@ -72,7 +72,7 @@ fun LandingScreen(
                 Spacer(modifier = Modifier.weight(1f))
 
                 Text(
-                    text = "CONECTAR NUNCA FUE TAN FACÍL",
+                    text = "CONECTAR NUNCA FUE TAN FÁCIL",
                     fontFamily = nunitoFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 28.sp,
@@ -91,7 +91,7 @@ fun LandingScreen(
                     text = buildAnnotatedString {
                         append("ENCUENTRA LAS ")
                         withStyle(SpanStyle(color = Aqua)) {
-                            append("CONEXION PERFECTAS")
+                            append("CONEXIÓN PERFECTAS")
                         }
                         append(" ENTRE MILLONES DE USUARIOS")
                     }
@@ -131,10 +131,10 @@ private fun MainButtons(
 
         AppIconButton(
             label = "CONTINUAR CON EMAIL",
-            icon = painterResource(R.drawable.ic_launcher_foreground),
+            icon = painterResource(R.drawable.gmail),
             onClick = onNavigateToLogin,
             containerColor = TransparentBlack,
-            contentColor = Color.White,
+            contentColor = White,
         )
     }
 }

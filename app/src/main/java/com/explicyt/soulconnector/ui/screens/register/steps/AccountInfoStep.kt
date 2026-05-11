@@ -41,7 +41,7 @@ fun AccountInfoStep(
             fontWeight = FontWeight.Bold,
             fontSize = 28.sp,
             lineHeight = 34.sp,
-            text = "¿Cual es tu nombre?"
+            text = "¿Cuál es tu nombre?"
         )
 
 
@@ -52,7 +52,7 @@ fun AccountInfoStep(
             lineHeight = 34.sp,
             text = buildAnnotatedString {
                 pushStyle(style = SpanStyle(color = Color.White.copy(alpha = 0.7f)))
-                append("Con el podremos ")
+                append("Con él podremos ")
                 withStyle(SpanStyle(color = Aqua.copy(alpha = 0.7f))) {
                     append("reconocerte")
                 }

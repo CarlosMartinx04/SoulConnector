@@ -343,7 +343,7 @@ fun SwipeableCard(
                 .height(280.dp)
                 .align(Alignment.BottomCenter)
                 .background(
-                    Brush.verticalGradient(listOf(Color.Transparent, White))
+                    Brush.verticalGradient(listOf(Color.Transparent, White.copy(0.5f)))
                 )
         )
 

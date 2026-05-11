@@ -1,5 +1,6 @@
 package com.explicyt.soulconnector.ui.screens.home
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -25,6 +26,9 @@ import com.explicyt.soulconnector.ui.screens.home.likes.LikesScreen
 import com.explicyt.soulconnector.ui.screens.home.messages.MessagesScreen
 import com.explicyt.soulconnector.ui.screens.home.profile.ProfileScreen
 import com.explicyt.soulconnector.ui.theme.Aqua
+import com.explicyt.soulconnector.ui.theme.DeepOcean
+import com.explicyt.soulconnector.ui.theme.White
+import com.explicyt.soulconnector.ui.theme.nunitoFamily
 
 @Composable
 fun HomeScreen(
@@ -35,7 +39,9 @@ fun HomeScreen(
 
     Scaffold(
         bottomBar = {
-            NavigationBar() {
+            NavigationBar(
+                containerColor = DeepOcean
+            ) {
                 NavigationBarItem(
                     selected = false,
                     onClick = { navController.navigate(Discover) },
@@ -47,7 +53,13 @@ fun HomeScreen(
                             tint = Aqua,
                         )
                     },
-                    label = { Text("Discover") }
+                    label = {
+                        Text(
+                            "Discover",
+                            fontFamily = nunitoFamily,
+                            color = White
+                        )
+                    }
                 )
                 NavigationBarItem(
                     selected = false,
@@ -60,7 +72,13 @@ fun HomeScreen(
                             tint = Aqua,
                         )
                     },
-                    label = { Text("Likes") }
+                    label = {
+                        Text(
+                            "Likes",
+                            fontFamily = nunitoFamily,
+                            color = White
+                        )
+                    }
                 )
                 NavigationBarItem(
                     selected = false,
@@ -73,7 +91,13 @@ fun HomeScreen(
                             tint = Aqua,
                         )
                     },
-                    label = { Text("Messages") }
+                    label = {
+                        Text(
+                            "Messages",
+                            fontFamily = nunitoFamily,
+                            color = White,
+                        )
+                    }
                 )
                 NavigationBarItem(
                     selected = false,
@@ -86,7 +110,13 @@ fun HomeScreen(
                             tint = Aqua,
                         )
                     },
-                    label = { Text("Profile") }
+                    label = {
+                        Text(
+                            "Profile",
+                            fontFamily = nunitoFamily,
+                            color = White
+                        )
+                    }
                 )
             }
         }

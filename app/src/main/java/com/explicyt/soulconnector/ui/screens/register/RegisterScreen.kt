@@ -41,8 +41,6 @@ import com.explicyt.soulconnector.ui.screens.register.steps.AccountInfoStep
 import com.explicyt.soulconnector.ui.screens.register.steps.BirthDayStep
 import com.explicyt.soulconnector.ui.screens.register.steps.PasswordsStep
 import com.explicyt.soulconnector.ui.screens.register.steps.PreferencesStep
-import com.explicyt.soulconnector.ui.screens.register.steps.StepEmail
-import com.explicyt.soulconnector.ui.screens.register.steps.StepLookingFor
 import com.explicyt.soulconnector.ui.theme.Aqua
 import com.explicyt.soulconnector.ui.theme.BgBackground
 import com.explicyt.soulconnector.ui.theme.BgCard
