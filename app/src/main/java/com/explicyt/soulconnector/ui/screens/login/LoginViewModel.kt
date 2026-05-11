@@ -10,6 +10,31 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.explicyt.soulconnector.data.repository.UserRepository
 import kotlinx.coroutines.launch
 
+
+
+import android.os.Bundle
+import android.util.Log
+import androidx.appcompat.app.AppCompatActivity
+import androidx.credentials.ClearCredentialStateRequest
+import androidx.credentials.Credential
+import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.ClearCredentialException
+import androidx.credentials.exceptions.GetCredentialException
+import androidx.lifecycle.lifecycleScope
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.auth.auth
+import com.google.firebase.Firebase
+import com.explicyt.soulconnector.R
+import kotlinx.coroutines.launch
+
+
 class LoginViewModel : ViewModel() {
 
     private val userRepository = UserRepository()
@@ -26,8 +51,9 @@ class LoginViewModel : ViewModel() {
         private set
 
     fun onEmailChange(value: String) { email = value }
-
     fun onPasswordChange(value: String) { password = value }
+
+
 
     fun onLoginClick() {
         if (email.isBlank() || password.isBlank()) {

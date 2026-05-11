@@ -66,7 +66,8 @@ fun LoginScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(bottom = 15.dp),
+                    .padding(bottom = 15.dp)
+                    .padding(horizontal = 15.dp),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
 
@@ -74,8 +75,7 @@ fun LoginScreen(
                 LoginHeader(
                     modifier = Modifier
                         .padding(paddingValues)
-                        .padding(vertical = 24.dp)
-                        .padding(horizontal = 24.dp),
+                        .padding(vertical = 24.dp),
                     onNavigateToLanding = onNavigateToLanding
                 )
 
@@ -89,7 +89,6 @@ fun LoginScreen(
                     )
 
                 LoginButtons(
-                    modifier = Modifier.padding(horizontal = 15.dp),
                     isLoading = viewModel.isLoading,
                     onLoginClick = viewModel::onLoginClick,
                     onNavigateToRegister = onNavigateToRegister,
@@ -177,8 +176,9 @@ private fun LoginForm(
 ) {
 
     Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(15.dp)
+        modifier = modifier
+            .fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(15.dp),
     ) {
 
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -192,7 +192,7 @@ private fun LoginForm(
 
         Column {
             PasswordTextField(
-                label =  "Contraseña",
+                label = "Contraseña",
                 placeholder = "• • • • • •",
                 value = password,
                 onValueChange = onPasswordChanged,

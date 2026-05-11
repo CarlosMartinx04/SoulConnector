@@ -30,10 +30,19 @@ private val genderOption = listOf(
     "Prefiero no decirlo",
 )
 
+private val lookingForOption = listOf(
+    "Hombre",
+    "Mujer",
+    "No binario",
+    "Ambos"
+)
+
 @Composable
-fun StepGender(
+fun PreferencesStep(
     modifier: Modifier = Modifier,
-    selected: String,
+    gender: String,
+    lookingFor: String,
+    onLookingFor: (String) -> Unit,
     onGenderChange: (String) -> Unit,
     errorMessage: String?,
 ) {
@@ -44,7 +53,7 @@ fun StepGender(
     ) {
 
         Text(
-            text = "¿Quien eres?",
+            text = "Cuentanos sobre ti",
             color = Color.White,
             fontFamily = nunitoFamily,
             fontWeight = FontWeight.Bold,
@@ -52,34 +61,81 @@ fun StepGender(
             lineHeight = 34.sp,
         )
 
-        Text(
-            color = Color.White.copy(alpha = 0.7f),
-            fontFamily = nunitoFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 28.sp,
-            lineHeight = 34.sp,
-            text = buildAnnotatedString {
-                pushStyle(style = SpanStyle(color = Color.White.copy(alpha = 0.7f)))
-                append("Selecciona como te ")
-                withStyle(SpanStyle(color = Aqua.copy(alpha = 0.7f))) {
-                    append("identificas")
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+
+            Text(
+                color = Color.White.copy(alpha = 0.7f),
+                fontFamily = nunitoFamily,
+                fontWeight = FontWeight.Normal,
+                fontSize = 28.sp,
+                lineHeight = 34.sp,
+                text = buildAnnotatedString {
+                    pushStyle(style = SpanStyle(color = Color.White.copy(alpha = 0.7f)))
+                    append("Selecciona como te ")
+                    withStyle(SpanStyle(color = Aqua.copy(alpha = 0.7f))) {
+                        append("identificas")
+                    }
+                }
+            )
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                genderOption.chunked(2).forEach { rowOption ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        rowOption.forEach { option ->
+                            SelectionButton(
+                                label = option,
+                                isSelected = gender == option,
+                                onClick = { onGenderChange(option) },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+
+                        if (rowOption.size == 1) {
+                            Spacer(modifier = Modifier.weight(1f))
+                        }
+
+                    }
                 }
             }
-        )
+        }
+
 
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            genderOption.chunked(2).forEach { rowOption ->
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    rowOption.forEach { option ->
-                        GenderOptionButton(
-                            label = option,
-                            isSelected = selected == option,
-                            onClick = { onGenderChange(option) },
-                            modifier = Modifier.weight(1f)
-                        )
+
+
+            Text(
+                color = Color.White.copy(alpha = 0.7f),
+                fontFamily = nunitoFamily,
+                fontWeight = FontWeight.Normal,
+                fontSize = 28.sp,
+                lineHeight = 34.sp,
+                text = buildAnnotatedString {
+                    pushStyle(style = SpanStyle(color = Color.White.copy(alpha = 0.7f)))
+                    append("¿Que estas ")
+                    withStyle(SpanStyle(color = Aqua.copy(alpha = 0.7f))) {
+                        append("buscando")
+                    }
+                    append("?")
+                }
+            )
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                lookingForOption.chunked(2).forEach { rowOption ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        rowOption.forEach { option ->
+                            SelectionButton(
+                                label = option,
+                                isSelected = lookingFor == option,
+                                onClick = { onLookingFor(option) },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                         if (rowOption.size == 1) {
                             Spacer(modifier = Modifier.weight(1f))
                         }
@@ -98,13 +154,12 @@ fun StepGender(
                 fontSize = 14.sp,
             )
         }
-
     }
 }
 
 
 @Composable
-private fun GenderOptionButton(
+private fun SelectionButton(
     modifier: Modifier = Modifier,
     label: String,
     isSelected: Boolean,

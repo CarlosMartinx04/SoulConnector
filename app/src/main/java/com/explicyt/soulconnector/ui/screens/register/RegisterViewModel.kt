@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.explicyt.soulconnector.data.repository.UserRepository
+import com.explicyt.soulconnector.domain.usecase.ValidateRegisterUseCase
 import com.google.firebase.auth.userProfileChangeRequest
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -16,11 +17,14 @@ import kotlin.math.log
 class RegisterViewModel : ViewModel() {
 
     private val userRepository = UserRepository()
+    private val validateRegister = ValidateRegisterUseCase()
+
 
     var currentStep by mutableStateOf(1)
         private set
+    val totalSteps = 4
 
-    val totalSteps = 6
+
 
     var name by mutableStateOf("")
         private set
@@ -51,10 +55,18 @@ class RegisterViewModel : ViewModel() {
         private set
 
     fun onNextStep() {
-        if (validateCurrentStep()) {
-            errorMessage = null
-            currentStep++
+
+        val error = validateRegister (
+            step = currentStep,
+            params = buildParams(),
+        )
+
+        if (error != null) {
+            errorMessage = error
+            return
         }
+        errorMessage = null
+        currentStep++
     }
 
     fun onPreviousStep() {
@@ -64,59 +76,20 @@ class RegisterViewModel : ViewModel() {
         }
     }
 
-    private fun validateCurrentStep(): Boolean {
-        errorMessage = null
-        return when (currentStep) {
-            1 -> if (name.isBlank()) {
-                errorMessage = "Introduce tu nombre"
-                false
-            } else true
 
-            2 -> if (!email.contains("@")) {
-                errorMessage = "Email no válido"
-                false
-            } else true
+    private fun buildParams(): Map<String, String> = mapOf(
 
-            3 -> when {
-                password.length < 6 -> {
-                    errorMessage = "La contraseña debe de tener un minimoo 6 caracteres"
-                    false
-                }
+        "name" to name,
+        "email" to email,
+        "password" to password,
+        "confirmPassword" to confirmPassword,
+        "day" to birthDay.toString(),
+        "month" to birthMonth.toString(),
+        "year" to birthYear.toString(),
+        "gender" to gender,
+        "lookingFor" to lookingFor,
 
-                password != confirmPassword -> {
-                    errorMessage = "Las contraseñas no coinciden"
-                    false
-                }
-                else -> true
-            }
-
-            4 -> {
-                val birthDate = try {
-                    LocalDate.of(birthYear, birthMonth, birthDay)
-                } catch (e: Exception) {
-                    errorMessage = "Fecha no valida"
-                    return false
-                }
-                val minAge = LocalDate.now().minusYears(18)
-                if(birthDate.isAfter(minAge)) {
-                    errorMessage = "Debes tener al menos 18 años"
-                    false
-                } else true
-            }
-
-            5 -> if (gender.isBlank()) {
-                errorMessage = "Selecciona una opción"
-                false
-            } else true
-
-            6 -> if (lookingFor.isBlank()) {
-                errorMessage = "Selecciona una opción"
-                false
-            } else true
-
-            else -> true
-        }
-    }
+    )
 
     fun onNameChange(value: String) {
         name = value
@@ -152,7 +125,10 @@ class RegisterViewModel : ViewModel() {
     }
 
     fun onRegisterClick() {
-        if (!validateCurrentStep()) return
+        val error = validateRegister(step = currentStep, params = buildParams())
+        if (error!=null) { errorMessage = error; return }
+
+
         viewModelScope.launch {
 
             isLoading = true
@@ -161,9 +137,9 @@ class RegisterViewModel : ViewModel() {
             val birthDate = "$birthDay/$birthMonth/$birthYear"
 
             val user = userRepository.register(
+                name = name,
                 email = email,
                 password = password,
-                name = name,
                 birthDate = birthDate,
                 gender = gender,
                 lookingFor = lookingFor,

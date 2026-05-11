@@ -1,6 +1,5 @@
 package com.explicyt.soulconnector.ui.screens.register.steps
 
-import android.os.Message
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
@@ -39,7 +38,6 @@ import java.time.format.TextStyle
 import java.time.LocalDate
 
 import java.time.YearMonth
-import java.time.LocalTime
 import java.time.Month
 import java.util.Locale
 
@@ -51,7 +49,7 @@ private val currentYear = LocalDate.now().year
 private val years = (currentYear - 18 downTo currentYear - 80).map { it.toString() }
 
 @Composable
-fun StepBirthDay(
+fun BirthDayStep(
     day: Int,
     month: Int,
     year: Int,

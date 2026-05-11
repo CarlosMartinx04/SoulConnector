@@ -53,6 +53,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.material3)
+    implementation(libs.androidx.appcompat)
     testImplementation(libs.junit)
     implementation(libs.kotlinx.serialization.json)
 
@@ -62,14 +63,18 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
 
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.googleid)
+
+
+
     // Cloudinary
     implementation(libs.cloudinary.android)
 
     // Coil
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
-
-
 
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)

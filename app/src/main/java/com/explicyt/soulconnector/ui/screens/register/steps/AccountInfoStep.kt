@@ -15,20 +15,24 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.explicyt.soulconnector.ui.components.inputs.BaseTextField
+import com.explicyt.soulconnector.ui.components.inputs.PasswordTextField
 import com.explicyt.soulconnector.ui.theme.Aqua
 import com.explicyt.soulconnector.ui.theme.nunitoFamily
 
 @Composable
-fun StepName(
+fun AccountInfoStep(
     modifier: Modifier = Modifier,
     name: String,
+    email: String,
     onNameChange: (String) -> Unit,
+    onEmailChange: (String) -> Unit,
     errorMessage: String?
+
 ) {
 
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(50.dp)
+        verticalArrangement = Arrangement.spacedBy(30.dp)
     ) {
 
         Text(
@@ -56,10 +60,17 @@ fun StepName(
         )
 
         BaseTextField(
-            label = "asd",
-            placeholder = "asd",
+            label = "Nombre",
+            placeholder = "tuNombre",
             value = name,
             onValueChange = onNameChange
+        )
+
+        BaseTextField(
+            label = "Email",
+            placeholder = "tu@email.com",
+            value = email,
+            onValueChange = onEmailChange
         )
 
         errorMessage?.let {

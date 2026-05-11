@@ -1,6 +1,7 @@
 package com.explicyt.soulconnector.ui.screens.register
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,13 +37,16 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.explicyt.soulconnector.R
 import com.explicyt.soulconnector.ui.components.buttons.AppButton
-import com.explicyt.soulconnector.ui.screens.register.steps.StepBirthDay
+import com.explicyt.soulconnector.ui.screens.register.steps.AccountInfoStep
+import com.explicyt.soulconnector.ui.screens.register.steps.BirthDayStep
+import com.explicyt.soulconnector.ui.screens.register.steps.PasswordsStep
+import com.explicyt.soulconnector.ui.screens.register.steps.PreferencesStep
 import com.explicyt.soulconnector.ui.screens.register.steps.StepEmail
-import com.explicyt.soulconnector.ui.screens.register.steps.StepGender
 import com.explicyt.soulconnector.ui.screens.register.steps.StepLookingFor
-import com.explicyt.soulconnector.ui.screens.register.steps.StepName
-import com.explicyt.soulconnector.ui.screens.register.steps.StepPassword
 import com.explicyt.soulconnector.ui.theme.Aqua
+import com.explicyt.soulconnector.ui.theme.BgBackground
+import com.explicyt.soulconnector.ui.theme.BgCard
+import com.explicyt.soulconnector.ui.theme.BgMain
 import com.explicyt.soulconnector.ui.theme.nunitoFamily
 
 @Composable
@@ -60,21 +64,23 @@ fun RegisterScreen(
     }
 
     Scaffold { paddingValues ->
-        Box(modifier = Modifier.fillMaxSize()) {
+        Box(modifier = Modifier
+            .fillMaxSize()
+            .background(color = BgBackground)) {
 
-            Image(
-                painter = painterResource(id = R.drawable.peakpx),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
+//            Image(
+//                painter = painterResource(id = R.drawable.peakpx),
+//                contentDescription = null,
+//                contentScale = ContentScale.Crop,
+//                modifier = Modifier.fillMaxSize()
+//            )
 
             Column(
                 Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .padding(horizontal = 24.dp)
-                    .padding(bottom = 15.dp),
+                    .padding(horizontal = 25.dp)
+                    .padding(bottom = 30.dp),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
 
@@ -88,24 +94,23 @@ fun RegisterScreen(
                 )
 
                 when (viewModel.currentStep) {
-                    1 -> StepName(
+                    1 -> AccountInfoStep(
                         name = viewModel.name,
-                        onNameChange = viewModel::onNameChange,
-                        errorMessage = viewModel.errorMessage,
-                    )
-                    2 -> StepEmail(
                         email = viewModel.email,
+                        onNameChange = viewModel::onNameChange,
                         onEmailChange = viewModel::onEmailChange,
                         errorMessage = viewModel.errorMessage,
                     )
-                    3 -> StepPassword(
+
+                    2 -> PasswordsStep(
                         password = viewModel.password,
                         confirmPassword = viewModel.confirmPassword,
                         onPasswordChange = viewModel::onPasswordChange,
                         onConfirmPasswordChange = viewModel::onConfirmPasswordChange,
                         errorMessage = viewModel.errorMessage,
                     )
-                    4 -> StepBirthDay(
+
+                    3 -> BirthDayStep(
                         day = viewModel.birthDay,
                         month = viewModel.birthMonth,
                         year = viewModel.birthYear,
@@ -114,14 +119,12 @@ fun RegisterScreen(
                         onYearChange = viewModel::onBirthYearChange,
                         errorMessage = viewModel.errorMessage,
                     )
-                    5 -> StepGender(
-                        selected = viewModel.gender,
+
+                    4 -> PreferencesStep(
+                        gender = viewModel.gender,
+                        lookingFor = viewModel.lookingFor,
                         onGenderChange = viewModel::onGenderChange,
-                        errorMessage = viewModel.errorMessage,
-                    )
-                    6 -> StepLookingFor(
-                        selected = viewModel.lookingFor,
-                        onLookingForChange = viewModel::onLookingForChange,
+                        onLookingFor = viewModel::onLookingForChange,
                         errorMessage = viewModel.errorMessage,
                     )
                 }
@@ -225,8 +228,6 @@ fun RegisterHeader(
     }
 
 
-
-
 }
 
 @Composable
@@ -258,85 +259,85 @@ private fun RegisterButton(
 
 }
 
-
-@Preview(showBackground = true)
-@Composable
-fun RegisterScreenPreview() {
-
-    val fakeStep = 1
-
-    Scaffold { paddingValues ->
-        Box(modifier = Modifier.fillMaxSize()) {
-
-            Image(
-                painter = painterResource(id = R.drawable.peakpx),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(horizontal = 24.dp)
-                    .padding(bottom = 15.dp),
-                verticalArrangement = Arrangement.SpaceBetween
-            ) {
-
-                RegisterHeader(
-                    currentStep = fakeStep,
-                    totalSteps = 6,
-                    onBackClick = {}
-                )
-
-                when (fakeStep) {
-                    1 -> StepName(
-                        name = "Juan",
-                        onNameChange = {},
-                        errorMessage = null,
-                    )
-                    2 -> StepEmail(
-                        email = "test@email.com",
-                        onEmailChange = {},
-                        errorMessage = null,
-                    )
-                    3 -> StepPassword(
-                        password = "123456",
-                        confirmPassword = "123456",
-                        onPasswordChange = {},
-                        onConfirmPasswordChange = {},
-                        errorMessage = null,
-                    )
-                    4 -> StepBirthDay(
-                        day = 15,
-                        month = 8,
-                        year = 1995,
-                        onDayChange = {},
-                        onMonthChange = {},
-                        onYearChange = {},
-                        errorMessage = null,
-                    )
-                    5 -> StepGender(
-                        selected = "Male",
-                        onGenderChange = {},
-                        errorMessage = null,
-                    )
-                    6 -> StepLookingFor(
-                        selected = "Hombre",
-                        onLookingForChange = {},
-                        errorMessage = null,
-                    )
-                }
-
-                RegisterButton(
-                    currentStep = fakeStep,
-                    totalSteps = 6,
-                    isLoading = false,
-                    onNextStep = {},
-                    onRegister = {}
-                )
-            }
-        }
-    }
-}
+//
+//@Preview(showBackground = true)
+//@Composable
+//fun RegisterScreenPreview() {
+//
+//    val fakeStep = 1
+//
+//    Scaffold { paddingValues ->
+//        Box(modifier = Modifier.fillMaxSize()) {
+//
+//            Image(
+//                painter = painterResource(id = R.drawable.peakpx),
+//                contentDescription = null,
+//                contentScale = ContentScale.Crop,
+//                modifier = Modifier.fillMaxSize()
+//            )
+//
+//            Column(
+//                Modifier
+//                    .fillMaxSize()
+//                    .padding(paddingValues)
+//                    .padding(horizontal = 24.dp)
+//                    .padding(bottom = 15.dp),
+//                verticalArrangement = Arrangement.SpaceBetween
+//            ) {
+//
+//                RegisterHeader(
+//                    currentStep = fakeStep,
+//                    totalSteps = 6,
+//                    onBackClick = {}
+//                )
+//
+//                when (fakeStep) {
+//                    1 -> StepName(
+//                        name = "Juan",
+//                        onNameChange = {},
+//                        errorMessage = null,
+//                    )
+//                    2 -> StepEmail(
+//                        email = "test@email.com",
+//                        onEmailChange = {},
+//                        errorMessage = null,
+//                    )
+//                    3 -> StepPassword(
+//                        password = "123456",
+//                        confirmPassword = "123456",
+//                        onPasswordChange = {},
+//                        onConfirmPasswordChange = {},
+//                        errorMessage = null,
+//                    )
+//                    4 -> StepBirthDay(
+//                        day = 15,
+//                        month = 8,
+//                        year = 1995,
+//                        onDayChange = {},
+//                        onMonthChange = {},
+//                        onYearChange = {},
+//                        errorMessage = null,
+//                    )
+//                    5 -> StepGender(
+//                        selected = "Male",
+//                        onGenderChange = {},
+//                        errorMessage = null,
+//                    )
+//                    6 -> StepLookingFor(
+//                        selected = "Hombre",
+//                        onLookingForChange = {},
+//                        errorMessage = null,
+//                    )
+//                }
+//
+//                RegisterButton(
+//                    currentStep = fakeStep,
+//                    totalSteps = 6,
+//                    isLoading = false,
+//                    onNextStep = {},
+//                    onRegister = {}
+//                )
+//            }
+//        }
+//    }
+//}

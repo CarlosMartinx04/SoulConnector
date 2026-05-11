@@ -15,12 +15,13 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.explicyt.soulconnector.ui.components.inputs.BaseTextField
+import com.explicyt.soulconnector.ui.components.inputs.PasswordTextField
 import com.explicyt.soulconnector.ui.theme.Aqua
 import com.explicyt.soulconnector.ui.theme.nunitoFamily
 
 
 @Composable
-fun StepPassword(
+fun PasswordsStep(
     password: String,
     confirmPassword: String,
     onPasswordChange: (String) -> Unit,
@@ -55,16 +56,16 @@ fun StepPassword(
             }
         )
 
-        BaseTextField(
+        PasswordTextField(
             label = "Contraseña",
-            placeholder = "asd",
+            placeholder = "• • • • • •",
             value = password,
             onValueChange = onPasswordChange,
         )
 
-        BaseTextField(
-            label = "asd",
-            placeholder = "asd",
+        PasswordTextField(
+            label = "Confirmar contraseña",
+            placeholder = "• • • • • •",
             value = confirmPassword,
             onValueChange = onConfirmPasswordChange,
         )

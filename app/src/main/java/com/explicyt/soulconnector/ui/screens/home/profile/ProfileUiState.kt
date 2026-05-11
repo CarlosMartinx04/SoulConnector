@@ -1,5 +1,6 @@
 package com.explicyt.soulconnector.ui.screens.home.profile
 
+
 data class ProfileUiState(
     val uid: String = "",
     val name: String = "",
@@ -16,7 +17,7 @@ data class ProfileUiState(
     val photos: List<String> = emptyList(),
     val isLoading: Boolean = false,
     val isSaving: Boolean = false,
+    val isUploadingPhoto: Boolean = false,
     val errorMessage: String? = null,
     val saveSuccess: Boolean = false,
-
-    )
+)
